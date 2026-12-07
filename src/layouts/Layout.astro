@@ -1,0 +1,96 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Aurum Spaces — Architectural Elegance',
+  description = 'Bespoke homes, sustainable architecture, and sculpted interior spaces by Aurum Spaces.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --bg-cream: #f5efe3;
+    --bg-cream-deep: #ece3d2;
+    --surface-white: #ffffff;
+    --surface-dark: #0e1c2f;
+    --surface-dark-alt: #13253d;
+    --ink-primary: #141413;
+    --ink-secondary: #5e5950;
+    --ink-muted: #8a8377;
+    --gold-light: #dcc186;
+    --gold-mid: #b29255;
+    --gold-dark: #8e7037;
+    --navy-deep: #0f243d;
+    --radius-card: 18px;
+    --gutter: clamp(20px, 4.5vw, 72px);
+    --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-cream);
+    color: var(--ink-primary);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    width: 100%;
+    min-height: 100vh;
+    background-color: var(--bg-cream);
+    overflow-x: hidden;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+    color: inherit;
+  }
+
+  .full-bleed-main {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+</style>

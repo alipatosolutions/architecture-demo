@@ -1,0 +1,210 @@
+---
+---
+
+<section class="vision-section" id="vision" aria-label="Sustainability and Visionary Approach">
+  <div class="vision-grid">
+    <!-- Left: 100% Sustainable Metallic Gold Ring -->
+    <div class="sustain-column">
+      <div class="sustain-badge">
+        <svg class="gold-ring-svg" viewBox="0 0 180 180" aria-hidden="true">
+          <defs>
+            <linearGradient id="aurumGoldRing" x1="12%" y1="8%" x2="88%" y2="92%">
+              <stop offset="0%" stop-color="#9B7A3E"></stop>
+              <stop offset="32%" stop-color="#DEC48A"></stop>
+              <stop offset="56%" stop-color="#B08E4F"></stop>
+              <stop offset="82%" stop-color="#E4CD98"></stop>
+              <stop offset="100%" stop-color="#9A783A"></stop>
+            </linearGradient>
+          </defs>
+          <circle
+            cx="90"
+            cy="90"
+            r="78"
+            fill="none"
+            stroke="url(#aurumGoldRing)"
+            stroke-width="11"
+          ></circle>
+        </svg>
+        <div class="sustain-text">
+          <span class="sustain-value">100%</span>
+          <span class="sustain-label">Sustainable</span>
+        </div>
+      </div>
+
+      <p class="sustain-caption">
+        Every Aurum residence is engineered for passive solar performance, low-carbon natural materiality, and net-zero longevity.
+      </p>
+    </div>
+
+    <!-- Right: Sculpted Notched White Card (#01 Visionary Approach) -->
+    <div class="vision-card-wrap">
+      <div class="vision-card">
+        <div class="vision-top-row">
+          <span class="vision-index">#01</span>
+          <div class="vision-copy">
+            <h2 class="vision-heading">Visionary Approach.</h2>
+            <p class="vision-body">
+              Creating spaces that inspire and endure. Merging art with functionality across residential architecture and sculpted interiors.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .vision-section {
+    width: 100%;
+    padding: clamp(56px, 7vw, 96px) var(--gutter) clamp(28px, 4vw, 48px);
+    background: var(--bg-cream);
+  }
+
+  .vision-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: clamp(32px, 5vw, 72px);
+  }
+
+  .sustain-column {
+    display: flex;
+    align-items: center;
+    gap: clamp(24px, 3.5vw, 48px);
+  }
+
+  .sustain-badge {
+    position: relative;
+    flex-shrink: 0;
+    width: 196px;
+    height: 196px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .gold-ring-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 10px 22px rgba(154, 120, 58, 0.2));
+  }
+
+  .sustain-text {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .sustain-value {
+    font-family: var(--font-display);
+    font-size: 1.95rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--ink-primary);
+    line-height: 1.1;
+  }
+
+  .sustain-label {
+    margin-top: 4px;
+    font-size: 0.92rem;
+    font-weight: 400;
+    color: var(--ink-secondary);
+  }
+
+  .sustain-caption {
+    font-size: 0.96rem;
+    line-height: 1.65;
+    color: var(--ink-secondary);
+    max-width: 34ch;
+  }
+
+  /* Sculpted Notched White Card */
+  .vision-card-wrap {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .vision-card {
+    position: relative;
+    width: 560px;
+    background: var(--surface-white);
+    border-radius: 24px;
+    padding: 32px 38px 40px;
+    box-shadow: 0 16px 40px rgba(20, 20, 19, 0.05);
+    clip-path: path(
+      'M 24 0 H 536 A 24 24 0 0 1 560 24 V 180 A 24 24 0 0 1 536 204 H 176 A 24 24 0 0 1 152 180 V 126 A 24 24 0 0 0 128 102 H 24 A 24 24 0 0 1 0 78 V 24 A 24 24 0 0 1 24 0 Z'
+    );
+    min-height: 204px;
+  }
+
+  .vision-top-row {
+    display: grid;
+    grid-template-columns: 124px 1fr;
+    align-items: start;
+    gap: 22px;
+  }
+
+  .vision-index {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--ink-primary);
+    line-height: 1.15;
+    padding-left: 8px;
+  }
+
+  .vision-heading {
+    font-family: var(--font-display);
+    font-size: 1.38rem;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: var(--ink-primary);
+    margin-bottom: 10px;
+  }
+
+  .vision-body {
+    font-size: 0.96rem;
+    line-height: 1.6;
+    color: var(--ink-secondary);
+  }
+
+  @media (max-width: 1080px) {
+    .vision-grid {
+      grid-template-columns: 1fr;
+      justify-items: center;
+    }
+
+    .sustain-column {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .vision-card-wrap {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .vision-card {
+      width: 100%;
+      max-width: 640px;
+      clip-path: none;
+      min-height: auto;
+      padding: 28px;
+    }
+
+    .vision-top-row {
+      grid-template-columns: 76px 1fr;
+    }
+
+    .vision-index {
+      padding-left: 0;
+    }
+  }
+</style>

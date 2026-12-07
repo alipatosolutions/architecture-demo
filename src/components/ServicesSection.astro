@@ -1,0 +1,234 @@
+---
+import { serviceDisciplines } from '../data/siteData';
+---
+
+<section class="services-section" id="services" aria-labelledby="services-heading">
+  <div class="services-header">
+    <div class="services-title-block">
+      <span class="services-index">#02</span>
+      <div>
+        <span class="services-eyebrow">Architectural Disciplines</span>
+        <h2 class="services-heading" id="services-heading">
+          Crafted from First Sketch to Final Light
+        </h2>
+      </div>
+    </div>
+    <p class="services-lead">
+      Our multidisciplinary studios unite structural architecture, tactile interiors, and regenerative landscape design under one roof.
+    </p>
+  </div>
+
+  <div class="services-grid">
+    {
+      serviceDisciplines.map((service) => (
+        <article class="service-card">
+          <div class="service-media">
+            <img
+              src={service.image}
+              alt={service.title}
+              class="service-img"
+              loading="lazy"
+            />
+            <div class="service-scrim"></div>
+            <span class="service-num">{service.index}</span>
+          </div>
+
+          <div class="service-content">
+            <span class="service-sub">{service.subtitle}</span>
+            <h3 class="service-title">{service.title}</h3>
+            <p class="service-desc">{service.description}</p>
+            <ul class="service-list">
+              {service.deliverables.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .services-section {
+    width: 100%;
+    padding: clamp(64px, 8vw, 112px) var(--gutter);
+    background: linear-gradient(180deg, #0d1a2c 0%, #122339 100%);
+    color: #f5f2eb;
+  }
+
+  .services-header {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    align-items: end;
+    gap: 32px;
+    margin-bottom: 48px;
+  }
+
+  .services-title-block {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .services-index {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 400;
+    color: var(--gold-light);
+    line-height: 1;
+    padding-top: 6px;
+  }
+
+  .services-eyebrow {
+    display: block;
+    font-size: 0.76rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 10px;
+  }
+
+  .services-heading {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 3.6vw, 3rem);
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    color: #ffffff;
+  }
+
+  .services-lead {
+    font-size: 0.98rem;
+    line-height: 1.65;
+    color: rgba(245, 242, 235, 0.74);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(20px, 2.4vw, 32px);
+  }
+
+  .service-card {
+    display: flex;
+    flex-direction: column;
+    border-radius: 20px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: transform 0.35s ease, border-color 0.35s ease;
+  }
+
+  .service-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(220, 193, 134, 0.4);
+  }
+
+  .service-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+  }
+
+  .service-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .service-card:hover .service-img {
+    transform: scale(1.06);
+  }
+
+  .service-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(13, 26, 44, 0.1) 0%, rgba(13, 26, 44, 0.55) 100%);
+  }
+
+  .service-num {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(13, 26, 44, 0.65);
+    border: 1px solid rgba(220, 193, 134, 0.35);
+    backdrop-filter: blur(10px);
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    color: var(--gold-light);
+    letter-spacing: 0.08em;
+  }
+
+  .service-content {
+    padding: 26px 26px 30px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .service-sub {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--gold-light);
+    margin-bottom: 8px;
+  }
+
+  .service-title {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: #ffffff;
+    margin-bottom: 12px;
+  }
+
+  .service-desc {
+    font-size: 0.92rem;
+    line-height: 1.62;
+    color: rgba(245, 242, 235, 0.74);
+    margin-bottom: 20px;
+    flex: 1;
+  }
+
+  .service-list {
+    list-style: none;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .service-list li {
+    font-size: 0.84rem;
+    color: rgba(245, 242, 235, 0.88);
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .service-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--gold-mid);
+  }
+
+  @media (max-width: 980px) {
+    .services-header {
+      grid-template-columns: 1fr;
+    }
+
+    .services-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
