@@ -286,7 +286,7 @@ export const studioMetrics: StudioMetric[] = [
 export const testimonials: Testimonial[] = [
   {
     quote:
-      'Aurum Spaces turned a steep, challenging coastal lot into the calmest place we have ever lived. Every sunset feels framed specifically for our family.',
+      'Your Business Name turned a steep, challenging coastal lot into the calmest place we have ever lived. Every sunset feels framed specifically for our family.',
     author: 'Claire & Henrik Lindqvist',
     project: 'Coastal Villa',
     location: 'Malibu, CA',
